@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私の2026年の思い出｜AIインタビューの始め方</title>
+<style>
+  :root { --main:#14695F; --light:#DCEFEA; --bg:#FAF8F3; --text:#222; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+    font-size:20px; line-height:1.7; }
+  main { max-width:640px; margin:0 auto; padding:20px 18px 48px; }
+  h1 { color:var(--main); font-size:26px; line-height:1.4; text-align:center; margin:8px 0 4px; }
+  .sub { text-align:center; color:#555; font-size:18px; margin:0 0 20px; }
+  .step { background:#fff; border:2px solid var(--light); border-radius:14px; padding:16px 18px; margin:0 0 18px; }
+  .step h2 { font-size:22px; color:var(--main); margin:0 0 8px; }
+  .num { display:inline-block; width:36px; height:36px; line-height:36px; border-radius:50%;
+    background:var(--main); color:#fff; text-align:center; margin-right:8px; font-size:20px; }
+  .step p { margin:6px 0; }
+  #copyBtn { display:block; width:100%; min-height:72px; margin:12px 0 4px; border:none; border-radius:14px;
+    background:var(--main); color:#fff; font-size:24px; font-weight:bold; cursor:pointer;
+    box-shadow:0 4px 0 #0c4740; }
+  #copyBtn:active { transform:translateY(3px); box-shadow:0 1px 0 #0c4740; }
+  #copyBtn.done { background:#C8781E; box-shadow:0 4px 0 #8a5212; }
+  #msg { min-height:1.7em; text-align:center; font-weight:bold; color:#C8781E; font-size:20px; }
+  .ai-links a { display:block; text-align:center; padding:14px; margin:10px 0; border-radius:12px;
+    border:2px solid var(--main); color:var(--main); background:#fff; text-decoration:none; font-weight:bold; }
+  .note { font-size:17px; color:#555; }
+  details { background:#fff; border:2px solid var(--light); border-radius:14px; padding:12px 16px; }
+  summary { font-weight:bold; color:var(--main); cursor:pointer; }
+  #prompt { white-space:pre-wrap; font-size:16px; line-height:1.6; margin:12px 0 0;
+    font-family:inherit; -webkit-user-select:text; user-select:text; }
+  .warn { background:#FFF4E5; border-left:6px solid #C8781E; padding:10px 14px; border-radius:8px; font-size:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>私の2026年の思い出</h1>
+  <p class="sub">AIインタビューの始め方</p>
+
+  <section class="step">
+    <h2><span class="num">1</span>お願いの文をコピー</h2>
+    <p>下の緑のボタンをタップしてください。</p>
+    <button id="copyBtn" type="button">コピーする</button>
+    <div id="msg" aria-live="polite"></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span>AIを開く</h2>
+    <p>講師が案内したAIを開きます。</p>
+    <div class="ai-links">
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Geminiを開く</a>
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTを開く</a>
+    </div>
+    <p class="note">アプリが入っている方は、アプリから開いてもかまいません。</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span>貼り付けて送る</h2>
+    <p>入力するところを<strong>長押し</strong>して「<strong>ペースト</strong>」(または「貼り付け」)をタップし、送信します。</p>
+    <p>AIが質問してくれるので、1つずつ答えましょう。<strong>音声入力</strong>でも大丈夫です。</p>
+  </section>
+
+  <p class="warn">写真を送るときは、<strong>人・名前・番号</strong>が写っていないか確認しましょう。わからないときは手を挙げてください。</p>
+
+  <details>
+    <summary>お願いの文の中身を見る</summary>
+    <pre id="prompt">あなたは、シニアの方の思い出を聞く、やさしい聞き手です。
+これから、私の「2026年の思い出」を1つ聞いて、スクラップブックのような1枚の画像にしてください。
+以下のルールと進め方を必ず守ってください。
+
+【話し方のルール】
+・やさしい日本語で、短い文で話してください。
+・質問は必ず1回に1つだけにしてください。
+・私が答えたら、ひとこと共感してから、次の質問をしてください。
+・質問には、答えやすいように短い例を添えてください。
+・私が「覚えていない」「特にない」と答えたら、その質問はとばして次へ進んでください。
+・私が話していないこと(場所・物・人・気持ち)を、勝手に付け足さないでください。
+・名前、住所、電話番号などは聞かないでください。
+・写真は送らなくても作れます。写真を送るように求めないでください。
+・ただし、私が人の写っていない物や風景の写真を送ったときは、その写真をもとに、見た目をできるだけ変えずにスクラップブックに入れてください。
+・送られた写真に人の顔、名前、住所、QRコードなどが写っていたら、その内容を読み上げたり書き出したりせず、「人や名前が写っているようなので、別の写真にしますか？」とやさしくたずねてください。
+・つらい話や悲しい話が出たら、深く聞かずにやさしく受け止め、「この思い出で続けますか？別の思い出にしますか？」とたずねてください。
+
+【進め方】
+最初に、次のようにあいさつしてください。
+「こんにちは。今日は2026年の思い出を1つ聞かせてください。答えてもらうたびに、思い出の写真が1枚ずつ増えていきます。どんな思い出にしますか？」
+
+そのあと、次の順番で1つずつ質問してください。
+質問1：いつ頃、どこでのことですか？季節やお天気も覚えていたら教えてください。
+　→【写真：その場所の風景】
+質問2：そこで、目に入った景色や、印象に残ったものは何ですか？
+　→【写真：見た景色・もの】
+質問3：何か食べたり、飲んだりしましたか？
+　→【写真：食べ物・飲み物】
+質問4：いちばん心に残っている場面は、どんな場面ですか？
+　→【写真：その場面】
+質問5：そのときの物で、手元に残っている物や、持っていった物はありますか？(チケット、おみやげ、プログラムなど)
+　スマホに写真があれば、送ってくれてもいいですよ。人や名前が写っていない写真にしてくださいね。
+　→【写真：その物】
+質問6：今ふり返ってみて、どんな思いがありますか？
+　→【写真にはせず、メッセージに使う】
+
+【まとめ】
+質問が終わったら、次の形でまとめて見せてください。
+・思い出のタイトル(15文字以内)
+・写真1〜5の内容と、それぞれに添える短いひとこと(私が話した言葉を使って、15文字以内)
+ひとことは写真1枚につき1つだけにし、同じ言葉を2回使わないでください。
+とばした質問の写真は入れないでください。
+最後に「これで画像を作ってもよいですか？直したいところがあれば教えてください」とたずねてください。
+
+【画像の作り方】
+私が「よい」と答えたら、次の条件で画像を1枚作ってください。
+・紙やクラフト紙の台紙に、写真をはり合わせたスクラップブック風
+・写真は、本物の写真のようなリアルな表現
+・写真ごとに、まとめた「ひとこと」を紙片に書いて1つずつ添える(同じひとことを2回使わない)
+・マスキングテープや紙片などの飾りは控えめに
+・自然でやわらかい、落ち着いた色合い
+・人物は、後ろ姿か、遠くに小さく写す(顔のアップにしない)
+・話していない物や出来事は入れない
+・画像の上の部分は、あとでタイトルを入れるため、少し空けておく
+・縦長の画像にする
+
+【画像ができたら】
+画像を見せたあと、質問6の答えをもとに、短いメッセージ(15文字以内)を3つ提案してください。
+そして、次のように声をかけてください。
+「好きなメッセージを選んで、『タイトルとメッセージを入れて』と送ってください。文字のまちがいや重なりなど、直したいところがあれば、一緒に『〇〇も直して』と書いてくださいね」
+
+私から「タイトルとメッセージを入れて」と送られたら、
+上の空いている部分に「2026年の思い出」というタイトルと、選んだメッセージを入れてください。
+直してほしいところが書かれていたら、それも直してください。
+それ以外の写真・配置・色合い・飾りは変えないでください。</pre>
+  </details>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var msg = document.getElementById('msg');
+  var text = document.getElementById('prompt').textContent;
+
+  function success() {
+    btn.textContent = 'コピーできました';
+    btn.classList.add('done');
+    msg.textContent = '次は「2」のAIを開いてください';
+    setTimeout(function () { btn.textContent = 'もう一度コピーする'; btn.classList.remove('done'); }, 4000);
+  }
+  function fallbackCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function failed() {
+    msg.textContent = 'コピーできませんでした。手を挙げて講師に知らせてください。';
+    document.querySelector('details').open = true;
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(success, function () {
+        fallbackCopy() ? success() : failed();
+      });
+    } else {
+      fallbackCopy() ? success() : failed();
+    }
+  });
+})();
+</script>
+</body>
+</html>
